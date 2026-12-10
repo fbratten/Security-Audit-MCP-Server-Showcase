@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Secret Scanner - Security Audit MCP Server</title>
@@ -255,7 +256,7 @@
         </div>
 
         <div class="demo-section">
-            <button class="scan-btn" onclick="runScan()">Run Secret Scan</button>
+            <button class="scan-btn">Run Secret Scan</button>
 
             <div id="scan-progress" class="scan-progress hidden">
                 <div class="spinner"></div>
@@ -344,16 +345,6 @@
         </div>
     </div>
 
-    <script>
-        function runScan() {
-            document.getElementById('results').classList.add('hidden');
-            document.getElementById('scan-progress').classList.remove('hidden');
-
-            setTimeout(() => {
-                document.getElementById('scan-progress').classList.add('hidden');
-                document.getElementById('results').classList.remove('hidden');
-            }, 1500);
-        }
-    </script>
+    <script src="app.js" defer></script>
 </body>
 </html>
